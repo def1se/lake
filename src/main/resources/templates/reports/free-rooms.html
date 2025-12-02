@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Свободные номера</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/home}">Главная</a>
+            <a class="nav-link" th:href="@{/author}">Об авторе</a>
+            <a class="nav-link" th:href="@{/hotels}">Отели</a>
+            <a class="nav-link" th:href="@{/guests}">Гости</a>
+            <a class="nav-link" th:href="@{/bookings}">Бронирования</a>
+            <a class="nav-link active" th:href="@{/reports}">Отчёты</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1>Свободные номера</h1>
+    
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card border-success mb-4">
+                <div class="card-header bg-success text-white">
+                    Свободно прямо сейчас: <strong th:text="${freeCountNow}">41</strong> номеров
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-dark">
+                        <tr><th>Номер</th><th>Корпус</th><th>Тип</th><th>Вместимость</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="r : ${freeNow}">
+                            <td th:text="${r.number}">204</td>
+                            <td th:text="${r.hotelName}">Главный</td>
+                            <td th:text="${r.typeName}">Стандарт</td>
+                            <td th:text="${r.capacity}">2</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">Свободные на конкретную дату</div>
+                <div class="card-body">
+                    <form th:action="@{/reports/free-rooms}" method="get">
+                        <div class="mb-3">
+                            <label class="form-label">Выберите дату <span class="text-danger">*</span></label>
+                            <input type="date" name="onDate" th:value="${param.onDate}" class="form-control" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Отель</label>
+                            <select name="hotelId" class="form-select">
+                                <option value="">-- Все отели --</option>
+                                <option th:each="hotel : ${hotels}" 
+                                        th:value="${hotel.id}" 
+                                        th:text="${hotel.name}"
+                                        th:selected="${param.hotelId != null and param.hotelId == hotel.id.toString()}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Тип номера</label>
+                            <select name="roomTypeId" class="form-select">
+                                <option value="">-- Все типы --</option>
+                                <option th:each="type : ${roomTypes}" 
+                                        th:value="${type.id}" 
+                                        th:text="${type.name}"
+                                        th:selected="${param.roomTypeId != null and param.roomTypeId == type.id.toString()}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Мин. вместимость</label>
+                            <input type="number" name="minCapacity" th:value="${param.minCapacity}" class="form-control" min="1" placeholder="1"/>
+                        </div>
+                        <button type="submit" class="btn btn-outline-success w-100">Показать</button>
+                    </form>
+                    <div th:if="${freeOnDate != null and !freeOnDate.isEmpty()}" class="card mt-3">
+                        <div class="card-header bg-info text-white">
+                            Свободно на дату: <strong th:text="${freeOnDateCount}">23</strong> номеров
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm mb-0">
+                                <thead class="table-info">
+                                <tr><th>Номер</th><th>Корпус</th><th>Тип</th><th>Вместимость</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="r : ${freeOnDate}">
+                                    <td th:text="${r.number}">204</td>
+                                    <td th:text="${r.hotelName}">Главный</td>
+                                    <td th:text="${r.typeName}">Стандарт</td>
+                                    <td th:text="${r.capacity}">2</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a th:href="@{/reports}" class="btn btn-secondary">← Назад к списку отчётов</a>
+    </div>
+</div>
+</body>
+</html>
+

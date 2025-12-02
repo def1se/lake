@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${roomType.id != null ? 'Редактировать тип номера' : 'Добавить тип номера'}">Форма типа номера</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/home}">Главная</a>
+            <a class="nav-link" th:href="@{/admin}">Админ-панель</a>
+            <a class="nav-link" th:href="@{/admin/room-types}">Типы номеров</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 th:text="${roomType.id != null ? 'Редактировать тип номера' : 'Добавить тип номера'}">Форма</h1>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/admin/room-types}" th:object="${roomType}" method="post" class="mt-4">
+        <input type="hidden" th:field="*{id}"/>
+        
+        <div class="mb-3">
+            <label for="name" class="form-label">Название <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required maxlength="50">
+        </div>
+
+        <div class="mb-3">
+            <label for="capacity" class="form-label">Вместимость <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="capacity" th:field="*{capacity}" required min="1">
+        </div>
+
+        <div class="mb-3">
+            <label for="basePrice" class="form-label">Базовая цена <span class="text-danger">*</span></label>
+            <input type="number" step="0.01" class="form-control" id="basePrice" th:field="*{basePrice}" required min="0">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/admin/room-types}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>
+

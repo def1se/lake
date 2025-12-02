@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${checkIn.id != null ? 'Редактировать заселение' : 'Добавить заселение'}">Форма заселения</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/home}">Главная</a>
+            <a class="nav-link" th:href="@{/admin}">Админ-панель</a>
+            <a class="nav-link" th:href="@{/admin/check-ins}">Заселения</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 th:text="${checkIn.id != null ? 'Редактировать заселение' : 'Добавить заселение'}">Форма</h1>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/admin/check-ins}" th:object="${checkIn}" method="post" class="mt-4">
+        <input type="hidden" th:field="*{id}"/>
+        
+        <div class="mb-3">
+            <label for="booking" class="form-label">Бронирование <span class="text-danger">*</span></label>
+            <select class="form-select" id="booking" th:field="*{booking}" required>
+                <option value="">-- Выберите бронирование --</option>
+                <option th:each="booking : ${bookings}" th:value="${booking.id}" th:text="'Бронь #' + ${booking.id}">Бронь #1</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="checkInTime" class="form-label">Время заезда</label>
+                <input type="datetime-local" class="form-control" id="checkInTime" th:field="*{checkInTime}">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="checkOutTime" class="form-label">Время выезда</label>
+                <input type="datetime-local" class="form-control" id="checkOutTime" th:field="*{checkOutTime}">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/admin/check-ins}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>
+

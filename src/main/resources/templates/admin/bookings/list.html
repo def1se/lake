@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление бронированиями</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/home}">Главная</a>
+            <a class="nav-link" th:href="@{/admin}">Админ-панель</a>
+            <a class="nav-link active" th:href="@{/admin/bookings}">Бронирования</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Управление бронированиями</h1>
+        <a th:href="@{/admin/bookings/new}" class="btn btn-primary">+ Добавить бронирование</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+        <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Гость</th>
+                        <th>Организация</th>
+                        <th>Отель</th>
+                        <th>Заезд</th>
+                        <th>Выезд</th>
+                        <th>Гостей</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${bookings.content}">
+                        <td th:text="${booking.id}">1</td>
+                        <td th:text="${booking.guestName ?: 'Не указан'}">Гость</td>
+                        <td th:text="${booking.organizationName ?: '-'}">-</td>
+                        <td th:text="${booking.hotelName}">Отель</td>
+                        <td th:text="${#temporals.format(booking.checkIn, 'dd.MM.yyyy')}">01.01.2025</td>
+                        <td th:text="${#temporals.format(booking.checkOut, 'dd.MM.yyyy')}">05.01.2025</td>
+                        <td th:text="${booking.guestsCount}">2</td>
+                        <td th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 2) + ' ₽'}">10000 ₽</td>
+                        <td>
+                            <span class="badge bg-success" th:if="${booking.status == 'confirmed'}">Подтверждено</span>
+                            <span class="badge bg-danger" th:if="${booking.status == 'cancelled'}">Отменено</span>
+                            <span class="badge bg-info" th:if="${booking.status == 'checked_in'}">Заселен</span>
+                            <span class="badge bg-secondary" th:if="${booking.status == 'checked_out'}">Выселен</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/bookings/{id}/edit(id=${booking.id})}" class="btn btn-sm btn-warning">Редактировать</a>
+                            <form th:action="@{/admin/bookings/{id}/delete(id=${booking.id})}" method="post" style="display: inline;" onsubmit="return confirm('Удалить бронирование?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:replace="~{fragments/pagination :: pagination(${currentPage}, ${totalPages}, '/admin/bookings', ${startPage}, ${endPage})}"></div>
+            <p class="text-muted text-center mt-2">Всего записей: <span th:text="${totalItems}">0</span></p>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a th:href="@{/admin}" class="btn btn-secondary">← Назад к админ-панели</a>
+    </div>
+</div>
+</body>
+</html>
+
