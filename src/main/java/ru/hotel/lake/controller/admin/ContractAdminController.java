@@ -54,8 +54,13 @@ public class ContractAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Contract contract, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Contract contract,
+                      @RequestParam(required = false) Integer organizationId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (organizationId != null) {
+                contract.setOrganization(organizationRepository.findById(organizationId).orElse(null));
+            }
             service.save(contract);
             redirectAttributes.addFlashAttribute("success", "Договор успешно сохранен");
         } catch (Exception e) {

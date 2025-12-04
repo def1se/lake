@@ -62,8 +62,25 @@ public class BookingAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Booking booking, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Booking booking,
+                      @RequestParam(required = false) Integer guestId,
+                      @RequestParam(required = false) Integer organizationId,
+                      @RequestParam(required = false) Integer hotelId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (guestId != null) {
+                booking.setGuest(guestRepository.findById(guestId).orElse(null));
+            } else {
+                booking.setGuest(null);
+            }
+            if (organizationId != null) {
+                booking.setOrganization(organizationRepository.findById(organizationId).orElse(null));
+            } else {
+                booking.setOrganization(null);
+            }
+            if (hotelId != null) {
+                booking.setHotel(hotelRepository.findById(hotelId).orElse(null));
+            }
             service.save(booking);
             redirectAttributes.addFlashAttribute("success", "Бронирование успешно сохранено");
         } catch (Exception e) {

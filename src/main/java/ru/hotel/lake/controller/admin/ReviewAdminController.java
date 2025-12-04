@@ -54,8 +54,13 @@ public class ReviewAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Review review, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Review review,
+                      @RequestParam(required = false) Integer bookingId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (bookingId != null) {
+                review.setBooking(bookingRepository.findById(bookingId).orElse(null));
+            }
             service.save(review);
             redirectAttributes.addFlashAttribute("success", "Отзыв успешно сохранен");
         } catch (Exception e) {

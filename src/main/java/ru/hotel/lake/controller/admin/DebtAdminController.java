@@ -54,8 +54,13 @@ public class DebtAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Debt debt, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Debt debt,
+                      @RequestParam(required = false) Integer guestId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (guestId != null) {
+                debt.setGuest(guestRepository.findById(guestId).orElse(null));
+            }
             service.save(debt);
             redirectAttributes.addFlashAttribute("success", "Долг успешно сохранен");
         } catch (Exception e) {

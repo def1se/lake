@@ -58,8 +58,17 @@ public class RoomAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Room room, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Room room,
+                      @RequestParam(required = false) Integer hotelId,
+                      @RequestParam(required = false) Integer roomTypeId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (hotelId != null) {
+                room.setHotel(hotelRepository.findById(hotelId).orElse(null));
+            }
+            if (roomTypeId != null) {
+                room.setRoomType(roomTypeRepository.findById(roomTypeId).orElse(null));
+            }
             service.save(room);
             redirectAttributes.addFlashAttribute("success", "Номер успешно сохранен");
         } catch (Exception e) {

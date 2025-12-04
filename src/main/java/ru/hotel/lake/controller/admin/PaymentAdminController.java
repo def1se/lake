@@ -54,8 +54,13 @@ public class PaymentAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Payment payment, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Payment payment,
+                      @RequestParam(required = false) Integer bookingId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (bookingId != null) {
+                payment.setBooking(bookingRepository.findById(bookingId).orElse(null));
+            }
             service.save(payment);
             redirectAttributes.addFlashAttribute("success", "Платеж успешно сохранен");
         } catch (Exception e) {

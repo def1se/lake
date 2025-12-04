@@ -54,8 +54,13 @@ public class CheckInAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute CheckIn checkIn, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute CheckIn checkIn,
+                      @RequestParam(required = false) Integer bookingId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (bookingId != null) {
+                checkIn.setBooking(bookingRepository.findById(bookingId).orElse(null));
+            }
             service.save(checkIn);
             redirectAttributes.addFlashAttribute("success", "Заселение успешно сохранено");
         } catch (Exception e) {

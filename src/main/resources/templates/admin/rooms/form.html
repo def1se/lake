@@ -1,21 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${room.id != null ? 'Редактировать номер' : 'Добавить номер'}">Форма номера</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
-        <div class="navbar-nav">
-            <a class="nav-link" th:href="@{/home}">Главная</a>
-            <a class="nav-link" th:href="@{/admin}">Админ-панель</a>
-            <a class="nav-link" th:href="@{/admin/rooms}">Номера</a>
-        </div>
-    </div>
-</nav>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
 
 <div class="container mt-4">
     <h1 th:text="${room.id != null ? 'Редактировать номер' : 'Добавить номер'}">Форма</h1>
@@ -26,18 +17,24 @@
         <input type="hidden" th:field="*{id}"/>
         
         <div class="mb-3">
-            <label for="hotel" class="form-label">Отель <span class="text-danger">*</span></label>
-            <select class="form-select" id="hotel" th:field="*{hotel}" required>
+            <label for="hotelId" class="form-label">Отель <span class="text-danger">*</span></label>
+            <select class="form-select" id="hotelId" name="hotelId" required>
                 <option value="">-- Выберите отель --</option>
-                <option th:each="hotel : ${hotels}" th:value="${hotel.id}" th:text="${hotel.name}">Отель</option>
+                <option th:each="hotel : ${hotels}" 
+                        th:value="${hotel.id}" 
+                        th:text="${hotel.name}"
+                        th:selected="${room.hotel != null && room.hotel.id == hotel.id}">Отель</option>
             </select>
         </div>
 
         <div class="mb-3">
-            <label for="roomType" class="form-label">Тип номера <span class="text-danger">*</span></label>
-            <select class="form-select" id="roomType" th:field="*{roomType}" required>
+            <label for="roomTypeId" class="form-label">Тип номера <span class="text-danger">*</span></label>
+            <select class="form-select" id="roomTypeId" name="roomTypeId" required>
                 <option value="">-- Выберите тип --</option>
-                <option th:each="type : ${roomTypes}" th:value="${type.id}" th:text="${type.name}">Тип</option>
+                <option th:each="type : ${roomTypes}" 
+                        th:value="${type.id}" 
+                        th:text="${type.name}"
+                        th:selected="${room.roomType != null && room.roomType.id == type.id}">Тип</option>
             </select>
         </div>
 

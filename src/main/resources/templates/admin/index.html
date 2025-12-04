@@ -7,21 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/home}">🏨 Гостиничный комплекс</a>
-        <div class="navbar-nav">
-            <a class="nav-link" th:href="@{/home}">Главная</a>
-            <a class="nav-link active" th:href="@{/admin}">Админ-панель</a>
-        </div>
-        <div class="navbar-nav ms-auto">
-            <span class="navbar-text me-3">Пользователь: <span sec:authentication="name"></span></span>
-            <form th:action="@{/logout}" method="post" style="display: inline;">
-                <button type="submit" class="btn btn-link nav-link" style="border: none; background: none; color: rgba(255,255,255,.55);">Выход</button>
-            </form>
-        </div>
-    </div>
-</nav>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
 
 <div class="container mt-4">
     <h1>Административная панель</h1>

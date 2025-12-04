@@ -58,8 +58,17 @@ public class ServiceOrderAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute ServiceOrder serviceOrder, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute ServiceOrder serviceOrder,
+                      @RequestParam(required = false) Integer bookingId,
+                      @RequestParam(required = false) Integer serviceId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (bookingId != null) {
+                serviceOrder.setBooking(bookingRepository.findById(bookingId).orElse(null));
+            }
+            if (serviceId != null) {
+                serviceOrder.setService(serviceRepository.findById(serviceId).orElse(null));
+            }
             service.save(serviceOrder);
             redirectAttributes.addFlashAttribute("success", "Заказ услуги успешно сохранен");
         } catch (Exception e) {

@@ -22,7 +22,7 @@ public class RoomService {
 
     @Transactional(readOnly = true)
     public Optional<Room> findById(Integer id) {
-        return repository.findById(id);
+        return repository.findByIdWithAssociations(id);
     }
 
     @Transactional

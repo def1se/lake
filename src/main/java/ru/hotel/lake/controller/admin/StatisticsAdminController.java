@@ -54,8 +54,13 @@ public class StatisticsAdminController {
     }
 
     @PostMapping
-    public String save(@ModelAttribute Statistics statistic, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Statistics statistic,
+                      @RequestParam(required = false) Integer roomId,
+                      RedirectAttributes redirectAttributes) {
         try {
+            if (roomId != null) {
+                statistic.setRoom(roomRepository.findById(roomId).orElse(null));
+            }
             service.save(statistic);
             redirectAttributes.addFlashAttribute("success", "Статистика успешно сохранена");
         } catch (Exception e) {
